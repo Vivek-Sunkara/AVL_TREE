@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVL Tree Visualizer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="background-animation">
+        <!-- Main Large Orbs -->
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="floating-orb orb-4"></div>
+        <div class="floating-orb orb-5"></div>
+        
+        <!-- Accent Smaller Orbs -->
+        <div class="floating-orb orb-accent orb-6"></div>
+        <div class="floating-orb orb-accent orb-7"></div>
+        <div class="floating-orb orb-accent orb-8"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>🌳 AVL Tree Visualizer</h1>
+            <p class="subtitle">Interactive Self-Balancing Binary Search Tree</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="input-section">
+                    <h2>Insert Values</h2>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="valueInput" 
+                            placeholder="Enter a number (1-100)"
+                            min="1"
+                            max="100"
+                        >
+                        <button id="insertBtn" class="btn btn-primary">Insert</button>
+                    </div>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="bulkInput" 
+                            placeholder="Enter numbers separated by commas (e.g., 10,20,30)"
+                        >
+                        <button id="bulkInsertBtn" class="btn btn-secondary">Insert Multiple</button>
+                    </div>
+                </div>
+
+                <div class="input-section">
+                    <h2>Search & Delete</h2>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Enter value to search"
+                        >
+                        <button id="searchBtn" class="btn btn-search">Search</button>
+                    </div>
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="deleteInput" 
+                            placeholder="Enter value to delete"
+                        >
+                        <button id="deleteBtn" class="btn btn-delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="actions-section">
+                    <h2>Actions</h2>
+                    <button id="inorderBtn" class="btn btn-secondary">In-Order Traversal</button>
+                    <button id="preorderBtn" class="btn btn-secondary">Pre-Order Traversal</button>
+                    <button id="postorderBtn" class="btn btn-secondary">Post-Order Traversal</button>
+                    <button id="randomBtn" class="btn btn-info">Random Tree</button>
+                    <button id="clearBtn" class="btn btn-danger">Clear Tree</button>
+                </div>
+
+                <div class="info-section">
+                    <h2>Tree Info</h2>
+                    <div class="info-item">
+                        <span class="label">Total Nodes:</span>
+                        <span class="value" id="nodeCount">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Tree Height:</span>
+                        <span class="value" id="treeHeight">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Rotations:</span>
+                        <span class="value" id="rotationCount">0</span>
+                    </div>
+                </div>
+
+                <div class="traversal-section" id="traversalOutput" style="display:none;">
+                    <h2>Traversal Output</h2>
+                    <div class="traversal-result" id="traversalResult"></div>
+                </div>
+            </div>
+
+            <!-- Tree Visualization Area -->
+            <div class="visualization-area">
+                <div id="treeContainer" class="tree-container">
+                    <p class="empty-message">👈 Insert values to visualize the AVL tree</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>📖 How to Use</h3>
+            <ul>
+                <li><strong>Insert Single Value:</strong> Enter a number and click "Insert"</li>
+                <li><strong>Insert Multiple Values:</strong> Enter numbers separated by commas</li>
+                <li><strong>Random Tree:</strong> Generate a random tree with values 1-50</li>
+                <li><strong>Clear Tree:</strong> Remove all nodes and start fresh</li>
+                <li><strong>AVL Property:</strong> The tree automatically balances itself using rotations</li>
+            </ul>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics">
+            <h3>📊 Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Operations</div>
+                    <div class="stat-value" id="operationCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Balance Factor Range</div>
+                    <div class="stat-value" id="bfRange">-2 to +2</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tree Type</div>
+                    <div class="stat-value">Balanced BST</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legend -->
+    <footer class="footer">
+        <div class="legend">
+            <div class="legend-item">
+                <span class="node-circle">●</span>
+                <span>Tree Node (Value)</span>
+            </div>
+            <div class="legend-item">
+                <span class="height-label">(h)</span>
+                <span>Node Height</span>
+            </div>
+            <div class="legend-item">
+                <span class="bf-label">[bf]</span>
+                <span>Balance Factor</span>
+            </div>
+        </div>
+        <p class="footer-text">AVL Tree Implementation | Self-Balancing Binary Search Tree</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
